@@ -20,5 +20,3 @@ void capitalize_nick_field(GtkWidget *row);
 /* Creates an invite link on a bouncer the user administers and shows it ready to copy */
 void show_invite_dialog(Window *window, Session *session);
 void show_invite_link(Window *window, Session *session, const char *token, const char *uses, const char *website);
-/* A corner button that pops up a few lines of help */
-GtkWidget *create_help_button(const char *text);

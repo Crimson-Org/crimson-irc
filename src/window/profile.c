@@ -10,6 +10,7 @@
 #include "window/wizards.h"
 #include "conversation/pictures.h"
 #include "session/uploads.h"
+#include "common/widgets/help-button.h"
 #include "common/widgets/spacing.h"
 
 #define TOPIC_LINES 6
@@ -830,10 +831,7 @@ static GtkWidget *create_unsupported_note(GPtrArray *missing) {
 	GtkWidget *label = gtk_label_new(TEXT_SOME_UNSUPPORTED);
 	gtk_widget_add_css_class(label, "dim-label");
 	gtk_box_append(GTK_BOX(note), label);
-	GtkWidget *button = create_help_button(help);
-	gtk_widget_add_css_class(button, "flat");
-	gtk_widget_add_css_class(button, "circular");
-	gtk_widget_add_css_class(button, "dim-label");
+	GtkWidget *button = create_help_button(TEXT_HELP, help);
 	gtk_box_append(GTK_BOX(note), button);
 	return note;
 }
@@ -982,7 +980,7 @@ void show_own_profile(Window *window, CrimsonNetwork *network) {
 	GtkWidget *save = NULL;
 	GtkWidget *header = create_form_header(own->dialog, TEXT_SAVE, &save);
 	g_signal_connect(save, "clicked", G_CALLBACK(save_own_profile), own);
-	adw_header_bar_pack_end(ADW_HEADER_BAR(header), create_help_button(TEXT_HELP_PROFILE));
+	adw_header_bar_pack_end(ADW_HEADER_BAR(header), create_help_button(TEXT_HELP, TEXT_HELP_PROFILE));
 	adw_dialog_set_title(own->dialog, TEXT_ACCOUNT_TITLE);
 	adw_dialog_set_child(own->dialog, create_banded_page(header, picture, box, NULL));
 	adw_dialog_present(own->dialog, GTK_WIDGET(window->window));

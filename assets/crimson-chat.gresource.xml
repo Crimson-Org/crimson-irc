@@ -2,7 +2,6 @@
 <gresources>
 	<gresource prefix="/io/github/CrimsonOrg/CrimsonChat">
 		<file>style.css</file>
-		<file>grain.png</file>
 		<file>sounds/message.ogg</file>
 		<file>sounds/mention.ogg</file>
 		<file>icons/scalable/apps/io.github.CrimsonOrg.CrimsonChat.svg</file>

@@ -5,6 +5,7 @@
 #include "session/known-networks.h"
 #include "window/dialogs.h"
 #include "window/wizards.h"
+#include "common/widgets/help-button.h"
 #include "common/widgets/spacing.h"
 #include "common/text/numbers.h"
 
@@ -366,7 +367,7 @@ AdwNavigationPage *create_room_picker_page(Window *window, CrimsonNetwork *netwo
 	}
 	GtkWidget *toolbar = adw_toolbar_view_new();
 	GtkWidget *header = adw_header_bar_new();
-	adw_header_bar_pack_end(ADW_HEADER_BAR(header), create_help_button(TEXT_HELP_ROOMS));
+	adw_header_bar_pack_end(ADW_HEADER_BAR(header), create_help_button(TEXT_HELP, TEXT_HELP_ROOMS));
 	adw_toolbar_view_add_top_bar(ADW_TOOLBAR_VIEW(toolbar), header);
 	adw_toolbar_view_set_content(ADW_TOOLBAR_VIEW(toolbar), picker->stack);
 	AdwNavigationPage *page = adw_navigation_page_new(toolbar, TEXT_ROOMS);

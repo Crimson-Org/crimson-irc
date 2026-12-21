@@ -1,26 +1,12 @@
 /* Crimson Chat, a messenger look in the Crimson palette */
 
 :root {
-	/* A bubble's outer corners, the corners where bubbles of one group meet, and the corner above a tail */
-	--bubble-round: 18px;
-	--bubble-joined: 6px;
+	/* The corner above a bubble's tail */
 	--bubble-tail-corner: 8px;
-	/* Everything below follows the light or dark style through libadwaita's own colours, where cards sit just
-	 * lighter than the window in both, so other people's bubbles stand off the wall as cards do */
-	/* Own bubbles take the text accent, which is lighter than the button accent in dark themes, so they stand off a
-	 * dark wall as clearly as other people's do */
-	--bubble-own: color-mix(in srgb, var(--accent-color) 24%, var(--card-bg-color));
-	--bubble-other: var(--card-bg-color);
-	/* The wall takes the sidebar's recessed colour, darker than cards in light and dark themes alike, so every bubble
-	 * stands off the wall */
-	--chat-wall: color-mix(in srgb, var(--accent-bg-color) 4%, var(--sidebar-bg-color));
-	--pill-bg: color-mix(in srgb, var(--window-fg-color) 32%, transparent);
 	/* The rail takes the title bar's colour, so the two frame the window together */
 	--rail-bg: var(--headerbar-bg-color);
 	/* The faint lines parting the chat from its neighbours, the same as beside the server rail */
 	--divider: alpha(currentColor, 0.08);
-	/* What lifts bubbles, reactions and avatars off the chat's wall */
-	--message-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
 window,
@@ -247,10 +233,6 @@ headerbar.title-bar {
 	background-color: color-mix(in srgb, var(--window-fg-color) 18%, var(--window-bg-color));
 }
 
-.help-text {
-	margin: var(--spacing-small);
-}
-
 .guide-error {
 	color: var(--accent-color);
 }
@@ -290,16 +272,9 @@ headerbar.title-bar {
 }
 
 /* The conversation */
-/* The wall carries the same film grain as Crimson Music's panels, tiled over its colours */
 .chat-background,
 .welcome-page {
 	background-color: var(--chat-wall);
-	background-image: url("resource:///io/github/CrimsonOrg/CrimsonChat/grain.png"),
-		radial-gradient(ellipse at 20% 0%, alpha(var(--accent-bg-color), 0.07), transparent 60%),
-		radial-gradient(ellipse at 90% 100%, alpha(color-mix(in srgb, var(--accent-bg-color) 70%, black), 0.07),
-		transparent 55%);
-	background-repeat: repeat, no-repeat, no-repeat;
-	background-size: 128px 128px, auto, auto;
 }
 
 /* A faint line parts the chat from the side panel, ending where the composer's own line takes over */
@@ -906,7 +881,7 @@ headerbar.title-bar {
 .page-band {
 	padding-bottom: 56px;
 	background-color: color-mix(in srgb, var(--accent-bg-color) 10%, var(--dialog-bg-color));
-	background-image: url("resource:///io/github/CrimsonOrg/CrimsonChat/grain.png"),
+	background-image: url("resource:///io/github/CrimsonOrg/CrimsonCore/grain.png"),
 		radial-gradient(ellipse at 15% 0%, alpha(var(--accent-bg-color), 0.42), transparent 70%),
 		radial-gradient(ellipse at 100% 100%, alpha(color-mix(in srgb, var(--accent-bg-color) 60%, black), 0.32),
 		transparent 65%);

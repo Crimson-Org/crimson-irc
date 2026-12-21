@@ -1,7 +1,6 @@
 #include <adwaita.h>
 
 #include "lang/en.h"
-#include "common/themes/themes.h"
 #include "window/dialogs.h"
 #include "conversation/formatting.h"
 #include "app/settings-dialog.h"
@@ -59,45 +58,8 @@ static GtkWidget *add_group(GtkWidget *page, const char *title) {
 }
 
 
-static void change_style(AdwComboRow *row, GParamSpec *spec, Style *style) {
-	*style = (Style)adw_combo_row_get_selected(row);
-}
-
-
 static void change_tray_badge(AdwComboRow *row, GParamSpec *spec, TrayBadge *tray_badge) {
 	*tray_badge = (TrayBadge)adw_combo_row_get_selected(row);
-}
-
-
-static void change_theme(AdwComboRow *row, GParamSpec *spec, char **theme) {
-	const char *const *ids = g_object_get_data(G_OBJECT(row), "theme-ids");
-	g_free(*theme);
-	*theme = g_strdup(ids[adw_combo_row_get_selected(row)]);
-}
-
-
-/* Lists every theme by name with the one in use for that style picked
- * The row keeps its own ids, since the theme list is read again when a theme file changes */
-static void add_theme_row(GtkWidget *group, const char *title, char **theme, const char *fallback) {
-	g_autoptr(GPtrArray) themes = list_themes();
-	g_autoptr(GtkStringList) names = gtk_string_list_new(NULL);
-	char **ids = g_new0(char *, themes->len + 1);
-	guint selected = 0;
-	for (guint index = 0; index < themes->len; index++) {
-		const Theme *listed = g_ptr_array_index(themes, index);
-		gtk_string_list_append(names, listed->name);
-		ids[index] = g_strdup(listed->id);
-		if (g_strcmp0(listed->id, *theme ? *theme : fallback) == 0)
-			selected = index;
-	}
-	GtkWidget *row = adw_combo_row_new();
-	keep_row_on_one_line(row);
-	g_object_set_data_full(G_OBJECT(row), "theme-ids", ids, (GDestroyNotify)g_strfreev);
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), title);
-	adw_combo_row_set_model(ADW_COMBO_ROW(row), G_LIST_MODEL(names));
-	adw_combo_row_set_selected(ADW_COMBO_ROW(row), selected);
-	g_signal_connect(row, "notify::selected", G_CALLBACK(change_theme), theme);
-	adw_preferences_group_add(ADW_PREFERENCES_GROUP(group), row);
 }
 
 
@@ -110,18 +72,10 @@ static void change_words(GtkEditable *row, char **words) {
 /* How the app and its chats look, the style first, whose rows name themselves, so its group needs no heading */
 static void fill_general(GtkWidget *stack, Settings *settings) {
 	GtkWidget *page = add_page(stack, TEXT_GENERAL, "preferences-system-symbolic");
+	static const AppLookTexts LOOK_TEXTS = {TEXT_STYLE, TEXT_FOLLOW_SYSTEM, TEXT_LIGHT, TEXT_DARK, TEXT_LIGHT_THEME,
+		TEXT_DARK_THEME};
 	GtkWidget *look = add_group(page, NULL);
-	static const char *const STYLES[] = {TEXT_FOLLOW_SYSTEM, TEXT_LIGHT, TEXT_DARK, NULL};
-	g_autoptr(GtkStringList) styles = gtk_string_list_new(STYLES);
-	GtkWidget *style = adw_combo_row_new();
-	keep_row_on_one_line(style);
-	adw_preferences_row_set_title(ADW_PREFERENCES_ROW(style), TEXT_STYLE);
-	adw_combo_row_set_model(ADW_COMBO_ROW(style), G_LIST_MODEL(styles));
-	adw_combo_row_set_selected(ADW_COMBO_ROW(style), settings->style);
-	g_signal_connect(style, "notify::selected", G_CALLBACK(change_style), &settings->style);
-	adw_preferences_group_add(ADW_PREFERENCES_GROUP(look), style);
-	add_theme_row(look, TEXT_LIGHT_THEME, &settings->light_theme, DEFAULT_LIGHT_THEME);
-	add_theme_row(look, TEXT_DARK_THEME, &settings->dark_theme, DEFAULT_DARK_THEME);
+	add_app_look_rows(look, &settings->look, &LOOK_TEXTS, NULL, NULL);
 	GtkWidget *chats = add_group(page, TEXT_CONVERSATIONS);
 	const SwitchSetting CHATS[] = {
 		{TEXT_SHOW_EVENTS, NULL, &settings->shows_events},

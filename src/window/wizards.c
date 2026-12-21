@@ -6,13 +6,13 @@
 #include "session/known-networks.h"
 #include "rooms/room-picker.h"
 #include "window/wizards.h"
+#include "common/widgets/help-button.h"
 #include "common/widgets/spacing.h"
 #include "irc/protocol.h"
 
 /* Room for one character in UTF-8 with its ending zero */
 #define UTF8_CHARACTER_BYTES 8
 #define CONTENT_WIDTH 400
-#define HELP_WIDTH_CHARS 34
 #define NETWORK_AVATAR_SIZE 40
 #define LINK_SCHEME "crimson-chat"
 
@@ -87,22 +87,6 @@ static GtkWidget *create_label(const char *text, const char *css_class) {
 }
 
 
-GtkWidget *create_help_button(const char *text) {
-	GtkWidget *label = gtk_label_new(text);
-	gtk_label_set_wrap(GTK_LABEL(label), TRUE);
-	gtk_label_set_max_width_chars(GTK_LABEL(label), HELP_WIDTH_CHARS);
-	gtk_label_set_xalign(GTK_LABEL(label), 0);
-	gtk_widget_add_css_class(label, "help-text");
-	GtkWidget *popover = gtk_popover_new();
-	gtk_popover_set_child(GTK_POPOVER(popover), label);
-	GtkWidget *button = gtk_menu_button_new();
-	gtk_menu_button_set_icon_name(GTK_MENU_BUTTON(button), "dialog-question-symbolic");
-	gtk_menu_button_set_popover(GTK_MENU_BUTTON(button), popover);
-	gtk_widget_set_tooltip_text(button, TEXT_HELP);
-	return button;
-}
-
-
 /* One step of a guide, built like a profile: an emblem over the band, a heading, a short explanation, the questions,
  * the button onwards at the bottom and the help its corner button pops up */
 static AdwNavigationPage *create_step(const char *title, const char *description, const char *icon,
@@ -123,7 +107,7 @@ static AdwNavigationPage *create_step(const char *title, const char *description
 	GtkWidget *header = adw_header_bar_new();
 	adw_header_bar_set_show_title(ADW_HEADER_BAR(header), FALSE);
 	if (help)
-		adw_header_bar_pack_end(ADW_HEADER_BAR(header), create_help_button(help));
+		adw_header_bar_pack_end(ADW_HEADER_BAR(header), create_help_button(TEXT_HELP, help));
 	return adw_navigation_page_new(create_banded_page(header, create_dialog_emblem(icon), clamp, button), title);
 }
 

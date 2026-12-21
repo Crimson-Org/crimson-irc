@@ -1,7 +1,6 @@
 #include <adwaita.h>
 
 #include "common/storage/key-store.h"
-#include "common/themes/themes.h"
 #include "app/settings.h"
 
 /* A saved override holds its target, its kind, its end and its value */
@@ -15,7 +14,6 @@
 #define OVERRIDE_OFF "off"
 
 static Settings settings = {
-	.style = STYLE_SYSTEM,
 	.shows_images = TRUE,
 	.shows_typing = TRUE,
 	.sends_typing = TRUE,
@@ -131,11 +129,7 @@ static gboolean read_switch(GKeyFile *file, const char *key, gboolean fallback) 
 void load_settings(void) {
 	g_autofree char *path = get_config_file_path(SETTINGS_FILE);
 	g_autoptr(GKeyFile) file = load_key_file(path, G_KEY_FILE_NONE);
-	settings.style = (Style)read_key_integer(file, GROUP, "style", STYLE_SYSTEM, STYLE_SYSTEM, STYLE_DARK);
-	g_free(settings.light_theme);
-	settings.light_theme = g_key_file_get_string(file, GROUP, "light-theme", NULL);
-	g_free(settings.dark_theme);
-	settings.dark_theme = g_key_file_get_string(file, GROUP, "dark-theme", NULL);
+	read_app_look(&settings.look, file, GROUP);
 	settings.shows_events = read_switch(file, "show-events", settings.shows_events);
 	settings.shows_images = read_switch(file, "show-images", settings.shows_images);
 	settings.shows_typing = read_switch(file, "show-typing", settings.shows_typing);
@@ -165,10 +159,7 @@ void load_settings(void) {
 
 void save_settings(void) {
 	g_autoptr(GKeyFile) file = g_key_file_new();
-	g_key_file_set_integer(file, GROUP, "style", settings.style);
-	g_key_file_set_string(file, GROUP, "light-theme", settings.light_theme ? settings.light_theme
-		: DEFAULT_LIGHT_THEME);
-	g_key_file_set_string(file, GROUP, "dark-theme", settings.dark_theme ? settings.dark_theme : DEFAULT_DARK_THEME);
+	write_app_look(&settings.look, file, GROUP);
 	g_key_file_set_boolean(file, GROUP, "show-events", settings.shows_events);
 	g_key_file_set_boolean(file, GROUP, "show-images", settings.shows_images);
 	g_key_file_set_boolean(file, GROUP, "show-typing", settings.shows_typing);
@@ -193,17 +184,6 @@ void save_settings(void) {
 }
 
 
-void apply_style(void) {
-	static const AdwColorScheme SCHEMES[] = {
-		[STYLE_SYSTEM] = ADW_COLOR_SCHEME_DEFAULT,
-		[STYLE_LIGHT] = ADW_COLOR_SCHEME_FORCE_LIGHT,
-		[STYLE_DARK] = ADW_COLOR_SCHEME_FORCE_DARK,
-	};
-	adw_style_manager_set_color_scheme(adw_style_manager_get_default(), SCHEMES[settings.style]);
-	use_themes(settings.light_theme, settings.dark_theme, THEME_WINDOW | THEME_TITLE_BAR);
-}
-
-
 static GPtrArray *copy_overrides(GPtrArray *source) {
 	GPtrArray *copy = create_overrides();
 	for (guint index = 0; index < source->len; index++) {
@@ -218,8 +198,7 @@ static GPtrArray *copy_overrides(GPtrArray *source) {
 Settings *copy_settings(const Settings *source) {
 	Settings *copy = g_new(Settings, 1);
 	*copy = *source;
-	copy->light_theme = g_strdup(source->light_theme);
-	copy->dark_theme = g_strdup(source->dark_theme);
+	copy_app_look(&copy->look, &source->look);
 	copy->highlight_words = g_strdup(source->highlight_words);
 	copy->notification_overrides = copy_overrides(source->notification_overrides);
 	copy->badge_overrides = copy_overrides(source->badge_overrides);
@@ -229,8 +208,7 @@ Settings *copy_settings(const Settings *source) {
 
 
 void free_settings(Settings *copy) {
-	g_free(copy->light_theme);
-	g_free(copy->dark_theme);
+	clear_app_look(&copy->look);
 	g_free(copy->highlight_words);
 	g_ptr_array_unref(copy->notification_overrides);
 	g_ptr_array_unref(copy->badge_overrides);
@@ -241,8 +219,7 @@ void free_settings(Settings *copy) {
 
 void use_settings(const Settings *chosen) {
 	Settings *copy = copy_settings(chosen);
-	g_free(settings.light_theme);
-	g_free(settings.dark_theme);
+	clear_app_look(&settings.look);
 	g_free(settings.highlight_words);
 	g_ptr_array_unref(settings.notification_overrides);
 	g_ptr_array_unref(settings.badge_overrides);
@@ -250,7 +227,7 @@ void use_settings(const Settings *chosen) {
 	settings = *copy;
 	g_free(copy);
 	save_settings();
-	apply_style();
+	apply_app_look(&settings.look);
 }
 
 

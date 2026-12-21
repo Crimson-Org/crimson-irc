@@ -223,7 +223,7 @@ static void quit(GApplication *application) {
 
 static void start_up(GApplication *application) {
 	load_settings();
-	apply_style();
+	apply_app_look(&get_settings()->look);
 	static const ChatEvents EVENTS = {notify_message, refuse_certificate, show_message, offer_help, open_requested_room,
 		share_invite, forget_network, withdraw_notification, show_server_rooms, offer_invited_room,
 		show_requested_profile, follow_away};

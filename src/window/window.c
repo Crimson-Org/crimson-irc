@@ -871,6 +871,7 @@ static GtkWidget *create_welcome_button(const char *label, const char *action) {
 static GtkWidget *create_welcome(Window *window) {
 	GtkWidget *toolbar = adw_toolbar_view_new();
 	gtk_widget_add_css_class(toolbar, "welcome-page");
+	gtk_widget_add_css_class(toolbar, "grain-wall");
 	/* The header lies over the welcome, so the welcome centres on the whole window */
 	adw_toolbar_view_set_extend_content_to_top_edge(ADW_TOOLBAR_VIEW(toolbar), TRUE);
 	GtkWidget *header = adw_header_bar_new();

@@ -744,6 +744,7 @@ static GtkWidget *create_message_area(Conversation *conversation) {
 	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), create_jump_button(conversation));
 	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), create_older_loading(conversation));
 	gtk_widget_add_css_class(overlay, "chat-background");
+	gtk_widget_add_css_class(overlay, "grain-wall");
 	return overlay;
 }
 
@@ -1416,6 +1417,7 @@ static GtkWidget *create_header(Conversation *conversation) {
 static GtkWidget *create_empty_page(Conversation *conversation) {
 	GtkWidget *page = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 	gtk_widget_add_css_class(page, "chat-background");
+	gtk_widget_add_css_class(page, "grain-wall");
 	GtkWidget *header = adw_header_bar_new();
 	conversation->empty_header = header;
 	gtk_widget_add_css_class(header, "title-bar");
