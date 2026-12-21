@@ -3,10 +3,6 @@
 :root {
 	/* The corner above a bubble's tail */
 	--bubble-tail-corner: 8px;
-	/* The rail takes the title bar's colour, so the two frame the window together */
-	--rail-bg: var(--headerbar-bg-color);
-	/* The faint lines parting the chat from its neighbours, the same as beside the server rail */
-	--divider: alpha(currentColor, 0.08);
 }
 
 window,
@@ -203,12 +199,6 @@ headerbar.title-bar {
 .room-preview.typing,
 .conversation-subtitle.typing {
 	color: var(--accent-color);
-}
-
-.room-search {
-	min-height: 38px;
-	border-radius: var(--pill-radius);
-	background-color: alpha(currentColor, 0.08);
 }
 
 /* An avatar draws through an inner node, which takes the corner shape */

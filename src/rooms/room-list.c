@@ -7,13 +7,13 @@
 #include "rooms/room-look.h"
 #include "app/settings.h"
 #include "window/window.h"
+#include "common/widgets/search-title.h"
 #include "common/widgets/spacing.h"
 
 /* Rooms the user is no longer in show faded */
 #define LEFT_ROOM_OPACITY 0.6
 #define SECONDS_PER_MINUTE 60
 #define ROOM_AVATAR_SIZE 50
-#define SEARCH_SLIDE_MS 260
 #define CONNECTION_SPINNER_SIZE 24
 #define ROOM_KEY "room"
 #define HANDLER_KEY "changed-handler"
@@ -27,8 +27,9 @@
 struct RoomList {
 	Window *window;
 	GtkWidget *box, *header, *search, *menu_button;
-	/* The server's name until the search button slides the search field open in its place */
-	GtkWidget *title_stack, *title, *search_button;
+	/* The app's name until the search button slides the search field open in its place */
+	GtkWidget *title;
+	SearchTitle *search_title;
 	/* Whether the pointer is over the chat list, which shows the + button */
 	GtkEventControllerMotion *list_hover;
 	GtkWidget *add_button, *add_revealer, *connection, *connection_button, *connection_icons, *connection_note,
@@ -560,67 +561,21 @@ static void change_search(GtkSearchEntry *entry, RoomList *list) {
 }
 
 
-/* The search field slides in from the button's side, and slides back out once it is left empty */
-static void toggle_search(GtkToggleButton *button, RoomList *list) {
-	gboolean is_open = gtk_toggle_button_get_active(button);
-	gtk_stack_set_transition_type(GTK_STACK(list->title_stack), is_open ? GTK_STACK_TRANSITION_TYPE_SLIDE_LEFT
-		: GTK_STACK_TRANSITION_TYPE_SLIDE_RIGHT);
-	gtk_stack_set_visible_child_name(GTK_STACK(list->title_stack), is_open ? "search" : "title");
-	/* The search field fills the header, while the title keeps its own width so the header can centre it */
-	gtk_widget_set_hexpand(list->title_stack, is_open);
-	if (is_open)
-		gtk_widget_grab_focus(list->search);
-	else
-		gtk_editable_set_text(GTK_EDITABLE(list->search), "");
-}
-
-
-static void stop_search(GtkSearchEntry *entry, RoomList *list) {
-	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(list->search_button), FALSE);
-}
-
-
-static void leave_search(GtkEventControllerFocus *focus, RoomList *list) {
-	if (!*gtk_editable_get_text(GTK_EDITABLE(list->search)))
-		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(list->search_button), FALSE);
-}
-
-
 static GtkWidget *create_header(RoomList *list) {
 	list->header = adw_header_bar_new();
 	gtk_widget_add_css_class(list->header, "title-bar");
 	list->menu_button = create_main_menu_button(list->window);
 	adw_header_bar_pack_start(ADW_HEADER_BAR(list->header), list->menu_button);
-	list->search = gtk_search_entry_new();
-	gtk_search_entry_set_placeholder_text(GTK_SEARCH_ENTRY(list->search), TEXT_SEARCH);
-	gtk_widget_set_hexpand(list->search, TRUE);
-	gtk_widget_add_css_class(list->search, "room-search");
-	g_signal_connect(list->search, "search-changed", G_CALLBACK(change_search), list);
-	g_signal_connect(list->search, "stop-search", G_CALLBACK(stop_search), list);
-	GtkEventController *focus = gtk_event_controller_focus_new();
-	g_signal_connect(focus, "leave", G_CALLBACK(leave_search), list);
-	gtk_widget_add_controller(list->search, focus);
 	list->title = gtk_label_new(NULL);
 	gtk_label_set_ellipsize(GTK_LABEL(list->title), PANGO_ELLIPSIZE_END);
 	gtk_widget_add_css_class(list->title, "list-title");
-	list->title_stack = gtk_stack_new();
-	gtk_stack_set_transition_duration(GTK_STACK(list->title_stack), SEARCH_SLIDE_MS);
-	gtk_stack_set_hhomogeneous(GTK_STACK(list->title_stack), FALSE);
-	gtk_stack_add_named(GTK_STACK(list->title_stack), list->title, "title");
-	gtk_stack_add_named(GTK_STACK(list->title_stack), list->search, "search");
-	gtk_widget_set_hexpand(list->title_stack, FALSE);
-	adw_header_bar_set_title_widget(ADW_HEADER_BAR(list->header), list->title_stack);
-	list->search_button = gtk_toggle_button_new();
-	gtk_button_set_icon_name(GTK_BUTTON(list->search_button), "system-search-symbolic");
-	gtk_widget_set_tooltip_text(list->search_button, TEXT_SEARCH);
-	/* Clicking the button must not first pull focus from the field, which would close it only for the click to
-	 * open it again */
-	gtk_widget_set_focus_on_click(list->search_button, FALSE);
-	g_signal_connect(list->search_button, "toggled", G_CALLBACK(toggle_search), list);
-	adw_header_bar_pack_end(ADW_HEADER_BAR(list->header), list->search_button);
-	/* The buttons keep their own square size in the taller title bar, rather than stretching to its height */
+	list->search_title = create_search_title(list->title, TEXT_SEARCH);
+	list->search = list->search_title->search;
+	g_signal_connect(list->search, "search-changed", G_CALLBACK(change_search), list);
+	adw_header_bar_set_title_widget(ADW_HEADER_BAR(list->header), list->search_title->stack);
+	adw_header_bar_pack_end(ADW_HEADER_BAR(list->header), list->search_title->button);
+	/* The menu button keeps its own square size in the taller title bar, rather than stretching to its height */
 	gtk_widget_set_valign(list->menu_button, GTK_ALIGN_CENTER);
-	gtk_widget_set_valign(list->search_button, GTK_ALIGN_CENTER);
 	return list->header;
 }
 
@@ -894,8 +849,7 @@ GtkWidget *get_room_list_header(RoomList *list) {
 
 
 void focus_room_search(RoomList *list) {
-	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(list->search_button), TRUE);
-	gtk_widget_grab_focus(list->search);
+	open_search_title(list->search_title);
 }
 
 
