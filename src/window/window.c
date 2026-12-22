@@ -4,6 +4,7 @@
 #include "common/widgets/sidebar-width.h"
 #include "common/app/startup.h"
 #include "common/widgets/loading.h"
+#include "common/widgets/menu-opening.h"
 #include "common/window/navigation.h"
 #include "window/dialogs.h"
 #include "conversation/images.h"
@@ -156,7 +157,7 @@ static void open_rail_menu(GtkGestureClick *gesture, int presses, double x, doub
 	gtk_popover_set_pointing_to(GTK_POPOVER(popover), &(GdkRectangle){(int)x, (int)y, 1, 1});
 	gtk_widget_set_halign(popover, GTK_ALIGN_START);
 	g_signal_connect(popover, "closed", G_CALLBACK(forget_rail_menu), NULL);
-	gtk_popover_popup(GTK_POPOVER(popover));
+	pop_up_menu(popover);
 }
 
 
@@ -833,7 +834,7 @@ static void open_rail_space_menu(GtkGestureClick *gesture, int presses, double x
 	gtk_popover_set_pointing_to(GTK_POPOVER(popover), &(GdkRectangle){(int)x, (int)y, 1, 1});
 	gtk_widget_set_halign(popover, GTK_ALIGN_START);
 	g_signal_connect(popover, "closed", G_CALLBACK(forget_rail_menu), NULL);
-	gtk_popover_popup(GTK_POPOVER(popover));
+	pop_up_menu(popover);
 }
 
 

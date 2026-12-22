@@ -1,6 +1,7 @@
 #include "lang/en.h"
 #include "app/settings.h"
 #include "common/app/startup.h"
+#include "common/widgets/menu-opening.h"
 #include "conversation/composer.h"
 #include "window/profile.h"
 #include "conversation/formatting.h"
@@ -942,7 +943,7 @@ static void show_person_menu(GtkWidget *anchor, const char *nick, double x, doub
 	gtk_popover_set_pointing_to(GTK_POPOVER(popover), &(GdkRectangle){(int)x, (int)y, 1, 1});
 	gtk_widget_set_halign(popover, GTK_ALIGN_START);
 	g_signal_connect(popover, "closed", G_CALLBACK(forget_member_menu), NULL);
-	gtk_popover_popup(GTK_POPOVER(popover));
+	pop_up_menu(popover);
 }
 
 

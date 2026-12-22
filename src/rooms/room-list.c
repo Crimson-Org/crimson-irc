@@ -7,6 +7,7 @@
 #include "rooms/room-look.h"
 #include "app/settings.h"
 #include "window/window.h"
+#include "common/widgets/menu-opening.h"
 #include "common/widgets/search-title.h"
 #include "common/widgets/spacing.h"
 
@@ -533,7 +534,7 @@ static void open_space_menu(GtkGestureClick *gesture, int presses, double x, dou
 	gtk_popover_set_pointing_to(GTK_POPOVER(popover), &(GdkRectangle){(int)x, (int)y, 1, 1});
 	gtk_widget_set_halign(popover, GTK_ALIGN_START);
 	g_signal_connect(popover, "closed", G_CALLBACK(forget_space_menu), NULL);
-	gtk_popover_popup(GTK_POPOVER(popover));
+	pop_up_menu(popover);
 }
 
 
