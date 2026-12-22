@@ -999,15 +999,6 @@ headerbar.title-bar {
 	margin: var(--spacing-normal) var(--spacing-large) var(--spacing-large);
 }
 
-/* While a server is dragged in the rail, a line marks the gap it would land in */
-.rail-row.drop-before {
-	box-shadow: inset 0 3px var(--accent-color);
-}
-
-.rail-row.drop-after {
-	box-shadow: inset 0 -3px var(--accent-color);
-}
-
 /* The banner's button and close sit a little tighter, so its words fit beside the rail */
 .account-banner > .connection-fix {
 	padding: 0 var(--spacing-normal);
