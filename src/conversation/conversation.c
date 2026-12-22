@@ -15,6 +15,7 @@
 #include "window/window.h"
 #include "conversation/pictures.h"
 #include "common/widgets/spacing.h"
+#include "common/widgets/typing-faces.h"
 #include "common/text/numbers.h"
 
 /* A message a search or reply took the user to glows this long, starting once the scroll has settled */
@@ -45,16 +46,8 @@
 #define VIEW_KEY "room-view"
 /* How far below the top of the chat the avatar of the person being read stays */
 #define STICKY_AVATAR_MARGIN 8
-/* How far in from the side the avatars of who types in a busy room sit, how many show and how far each lies over
- * the one before, how much of them rises into view and how fast they rise */
-#define TYPING_FACES_MARGIN 16
-#define TYPING_FACES_COUNT 3
-#define TYPING_FACES_OVERLAP 12
-#define TYPING_FACES_SHOWN 0.5
-/* Room above the avatars for their hop and its shadow, since the overlay clips them to their own box */
-#define TYPING_HOP_ROOM 16
-#define NICK_KEY "nick"
-#define TYPING_RISE_MS 340
+/* How far in from the side the avatars of who types in a busy room sit */
+#define TYPING_FACES_MARGIN 12
 /* Rooms with more people than the user and one other show typing with avatars rather than only the header */
 #define TYPING_FACES_MEMBERS 3
 
@@ -114,9 +107,6 @@ struct Conversation {
 	guint sticky_source;
 	/* The avatars of who types in a busy room, partly out of sight at the bottom and rising while they type */
 	GtkWidget *typing_faces;
-	AdwAnimation *typing_animation;
-	double typing_rise;
-	gboolean shows_typing_faces;
 	MessageActions actions;
 };
 
@@ -571,22 +561,8 @@ static void place_sticky_avatar(Conversation *conversation, GArray *rows, GdkRec
 }
 
 
-/* Most of the avatars show once risen, and the rest stays below the edge of the chat */
-static void place_typing_faces(Conversation *conversation, GdkRectangle *allocation) {
-	GtkRequisition size;
-	gtk_widget_get_preferred_size(conversation->typing_faces, NULL, &size);
-	int height = gtk_widget_get_height(conversation->message_overlay);
-	int risen = (int)((TYPING_HOP_ROOM + MESSAGE_AVATAR_SIZE * TYPING_FACES_SHOWN) * conversation->typing_rise);
-	*allocation = (GdkRectangle){TYPING_FACES_MARGIN, height - risen, size.width, size.height};
-}
-
-
 static gboolean position_overlay_child(GtkOverlay *overlay, GtkWidget *widget, GdkRectangle *allocation,
 	Conversation *conversation) {
-	if (widget == conversation->typing_faces) {
-		place_typing_faces(conversation, allocation);
-		return TRUE;
-	}
 	if (widget != conversation->sticky_avatar)
 		return FALSE;
 	*allocation = (GdkRectangle){0, 0, MESSAGE_AVATAR_SIZE, MESSAGE_AVATAR_SIZE};
@@ -602,35 +578,15 @@ static void replace_sticky_avatar(Conversation *conversation) {
 }
 
 
-static void rise_typing_faces(double value, gpointer data) {
+/* Hovering an avatar names who it is */
+static void fill_typing_face(AdwAvatar *face, const char *nick, gpointer data) {
 	Conversation *conversation = data;
-	conversation->typing_rise = value;
-	gtk_widget_queue_allocate(conversation->message_overlay);
-}
-
-
-static void remove_typing_faces(Conversation *conversation) {
-	GtkWidget *child;
-	while ((child = gtk_widget_get_first_child(conversation->typing_faces)))
-		gtk_fixed_remove(GTK_FIXED(conversation->typing_faces), child);
-}
-
-
-/* Sunk faces are taken away, since their endless hop would otherwise restyle and redraw the window every frame */
-static void finish_typing_rise(AdwAnimation *animation, Conversation *conversation) {
-	if (!conversation->shows_typing_faces)
-		remove_typing_faces(conversation);
-}
-
-
-static void create_typing_faces(Conversation *conversation, GtkWidget *overlay) {
-	conversation->typing_faces = gtk_fixed_new();
-	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), conversation->typing_faces);
-	gtk_overlay_set_clip_overlay(GTK_OVERLAY(overlay), conversation->typing_faces, TRUE);
-	AdwAnimationTarget *target = adw_callback_animation_target_new(rise_typing_faces, conversation, NULL);
-	conversation->typing_animation = adw_timed_animation_new(conversation->typing_faces, 0, 1, TYPING_RISE_MS,
-		target);
-	g_signal_connect(conversation->typing_animation, "done", G_CALLBACK(finish_typing_rise), conversation);
+	g_autofree char *typing = g_strdup_printf(TEXT_TYPING_ONE, nick);
+	g_autofree char *sized = fill_image_size(pick_person_picture(conversation->room, nick),
+		MESSAGE_AVATAR_SIZE * SHARP_SCREEN_SCALE);
+	adw_avatar_set_text(face, nick);
+	gtk_widget_set_tooltip_text(GTK_WIDGET(face), typing);
+	show_avatar_image(face, sized);
 }
 
 
@@ -734,7 +690,9 @@ static GtkWidget *create_message_area(Conversation *conversation) {
 	g_signal_connect(click, "released", G_CALLBACK(click_sticky_avatar), conversation);
 	gtk_widget_add_controller(conversation->sticky_avatar, GTK_EVENT_CONTROLLER(click));
 	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), conversation->sticky_avatar);
-	create_typing_faces(conversation, overlay);
+	conversation->typing_faces = crimson_typing_faces_new(MESSAGE_AVATAR_SIZE, fill_typing_face, conversation);
+	gtk_widget_set_margin_start(conversation->typing_faces, TYPING_FACES_MARGIN);
+	gtk_overlay_add_overlay(GTK_OVERLAY(overlay), conversation->typing_faces);
 	g_signal_connect(overlay, "get-child-position", G_CALLBACK(position_overlay_child), conversation);
 	conversation->empty_note = gtk_label_new(TEXT_NO_MESSAGES);
 	gtk_widget_add_css_class(conversation->empty_note, "empty-pill");
@@ -1603,58 +1561,11 @@ static gboolean is_busy_room(CrimsonRoom *room) {
 }
 
 
-/* The faces are only made again when who types changes, since a new face starts its hop over, and hovering one
- * names who it is */
-static void fill_typing_faces(Conversation *conversation) {
-	g_autoptr(GPtrArray) nicks = g_hash_table_get_keys_as_ptr_array(conversation->room->typing);
-	g_ptr_array_sort_values(nicks, (GCompareFunc)g_strcmp0);
-	if (nicks->len > TYPING_FACES_COUNT)
-		g_ptr_array_set_size(nicks, TYPING_FACES_COUNT);
-	GtkWidget *child = gtk_widget_get_first_child(conversation->typing_faces);
-	guint shown = 0;
-	while (child && shown < nicks->len
-		&& g_strcmp0(g_object_get_data(G_OBJECT(child), NICK_KEY), g_ptr_array_index(nicks, shown)) == 0) {
-		child = gtk_widget_get_next_sibling(child);
-		shown++;
-	}
-	if (!child && shown == nicks->len)
-		return;
-	remove_typing_faces(conversation);
-	for (guint index = 0; index < nicks->len; index++) {
-		const char *nick = g_ptr_array_index(nicks, index);
-		GtkWidget *face = adw_avatar_new(MESSAGE_AVATAR_SIZE, nick, TRUE);
-		g_object_set_data_full(G_OBJECT(face), NICK_KEY, g_strdup(nick), g_free);
-		gtk_widget_add_css_class(face, "typing-face");
-		g_autofree char *typing = g_strdup_printf(TEXT_TYPING_ONE, nick);
-		gtk_widget_set_tooltip_text(face, typing);
-		const char *url = pick_person_picture(conversation->room, nick);
-		g_autofree char *sized = fill_image_size(url, MESSAGE_AVATAR_SIZE * SHARP_SCREEN_SCALE);
-		show_avatar_image(ADW_AVATAR(face), sized);
-		gtk_fixed_put(GTK_FIXED(conversation->typing_faces), face,
-			index * (MESSAGE_AVATAR_SIZE - TYPING_FACES_OVERLAP), TYPING_HOP_ROOM);
-	}
-}
-
-
-/* The avatars of who types bob up with a little overshoot as someone starts typing in a busy room, and sink once
- * nobody does, keeping the last faces while they sink */
 static void show_typing_faces(Conversation *conversation) {
 	CrimsonRoom *room = conversation->room;
-	gboolean wants = room && room->kind == ROOM_CHANNEL && get_settings()->shows_typing && is_room_typing(room)
-		&& is_busy_room(room);
-	if (wants)
-		fill_typing_faces(conversation);
-	if (wants == conversation->shows_typing_faces)
-		return;
-	conversation->shows_typing_faces = wants;
-	/* Resetting moves the avatars back to where the last bob started, so where they are now is read first */
-	double rise = conversation->typing_rise;
-	AdwTimedAnimation *animation = ADW_TIMED_ANIMATION(conversation->typing_animation);
-	adw_animation_reset(conversation->typing_animation);
-	adw_timed_animation_set_value_from(animation, rise);
-	adw_timed_animation_set_value_to(animation, wants ? 1 : 0);
-	adw_timed_animation_set_easing(animation, wants ? ADW_EASE_OUT_BACK : ADW_EASE_IN_CUBIC);
-	adw_animation_play(conversation->typing_animation);
+	gboolean is_shown = room->kind == ROOM_CHANNEL && get_settings()->shows_typing && is_busy_room(room);
+	g_autofree gpointer *nicks = is_shown ? g_hash_table_get_keys_as_array(room->typing, NULL) : NULL;
+	crimson_typing_faces_show(CRIMSON_TYPING_FACES(conversation->typing_faces), (const char *const *)nicks);
 }
 
 
@@ -1756,10 +1667,7 @@ void show_conversation_room(Conversation *conversation, CrimsonRoom *room, gbool
 	/* The same nick in another room can have another picture, so the floating avatar is filled again */
 	g_clear_pointer(&conversation->sticky_nick, g_free);
 	/* Another room starts with the typing avatars out of sight rather than sinking from the last one */
-	adw_animation_reset(conversation->typing_animation);
-	conversation->typing_rise = 0;
-	conversation->shows_typing_faces = FALSE;
-	remove_typing_faces(conversation);
+	crimson_typing_faces_clear(CRIMSON_TYPING_FACES(conversation->typing_faces));
 	GtkStackTransitionType slide = is_going_back ? GTK_STACK_TRANSITION_TYPE_SLIDE_RIGHT
 		: GTK_STACK_TRANSITION_TYPE_SLIDE_LEFT;
 	gtk_stack_set_transition_type(GTK_STACK(conversation->stack), slides_page ? slide : GTK_STACK_TRANSITION_TYPE_NONE);
