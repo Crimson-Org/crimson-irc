@@ -4,9 +4,10 @@
 #include <string.h>
 
 #include "common/app/identity.h"
+#include "common/storage/key-store.h"
+#include "common/widgets/avatar-picture.h"
 #include "conversation/images.h"
 #include "window/window.h"
-#include "common/storage/key-store.h"
 
 #define LARGEST_IMAGE_BYTES (10 * 1024 * 1024)
 #define SIZE_PLACEHOLDER "{size}"
@@ -89,7 +90,7 @@ static char *build_cache_path(const char *url, const char *suffix) {
 
 static void apply_texture(GtkWidget *widget, GdkTexture *texture) {
 	if (ADW_IS_AVATAR(widget)) {
-		adw_avatar_set_custom_image(ADW_AVATAR(widget), GDK_PAINTABLE(texture));
+		show_avatar_picture(ADW_AVATAR(widget), GDK_PAINTABLE(texture));
 	} else if (GTK_IS_PICTURE(widget)) {
 		gtk_picture_set_paintable(GTK_PICTURE(widget), GDK_PAINTABLE(texture));
 	}
