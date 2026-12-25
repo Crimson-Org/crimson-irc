@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-	<gresource prefix="/io/github/CrimsonOrg/CrimsonChat">
+	<gresource prefix="/io/github/CrimsonOrg/CrimsonIRC">
 		<file>style.css</file>
 		<file>sounds/message.ogg</file>
 		<file>sounds/mention.ogg</file>
-		<file>icons/scalable/apps/io.github.CrimsonOrg.CrimsonChat.svg</file>
+		<file>icons/scalable/apps/io.github.CrimsonOrg.CrimsonIRC.svg</file>
 		<file>icons/scalable/apps/server-libera.svg</file>
 		<file>icons/scalable/apps/room-crimson.svg</file>
 		<file>icons/scalable/apps/server-hybridirc.svg</file>
@@ -19,7 +19,7 @@
 		<file>icons/scalable/apps/server-dalnet.svg</file>
 		<file>icons/scalable/apps/server-quakenet.svg</file>
 		<file>icons/scalable/apps/server-ircnet.svg</file>
-		<file>icons/symbolic/apps/io.github.CrimsonOrg.CrimsonChat-symbolic.svg</file>
+		<file>icons/symbolic/apps/io.github.CrimsonOrg.CrimsonIRC-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-channel-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-chats-symbolic.svg</file>
 		<file>icons/scalable/actions/crimson-clock-symbolic.svg</file>

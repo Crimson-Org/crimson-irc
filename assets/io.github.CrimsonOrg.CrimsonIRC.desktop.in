@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Crimson Chat
+Name=Crimson IRC
 Comment=Chat on IRC networks, directly or through your own bouncer
 Exec=@EXEC@ %U
-Icon=io.github.CrimsonOrg.CrimsonChat
+Icon=io.github.CrimsonOrg.CrimsonIRC
 Terminal=false
 Categories=Network;Chat;IRCClient;GTK;
-MimeType=x-scheme-handler/crimson-chat;
+MimeType=x-scheme-handler/crimson-irc;
 Keywords=irc;chat;bouncer;ircv3;
 StartupNotify=true

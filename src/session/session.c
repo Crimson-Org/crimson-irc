@@ -22,14 +22,14 @@
 #define BUSY_ROOM_FILTER ">9"
 #define FEW_BUSY_ROOMS 20
 
-/* Every capability Crimson Chat understands, which servers grant where they support it */
+/* Every capability Crimson IRC understands, which servers grant where they support it */
 #define UNDERSTOOD_CAPS "message-tags", "server-time", "batch", "echo-message", "sasl", "cap-notify", \
 	"account-notify", "away-notify", "extended-join", "multi-prefix", "userhost-in-names", "chghost", "setname", \
 	"invite-notify", "account-tag", "labeled-response", "draft/chathistory", "draft/event-playback", \
 	"draft/read-marker", "draft/message-redaction", "draft/metadata-2", "draft/channel-rename", "draft/multiline", \
 	"extended-monitor", "sts", "draft/pre-away", "draft/account-registration"
 static const char *const CLIENT_CAPS[] = {UNDERSTOOD_CAPS, NULL};
-/* Only a bouncer account asks for the capability that tells the Crimson Chat bouncer apart, so no other server can
+/* Only a bouncer account asks for the capability that tells the Crimson IRC bouncer apart, so no other server can
  * claim to be one */
 static const char *const BOUNCER_CLIENT_CAPS[] = {UNDERSTOOD_CAPS, BOUNCER_CAP, NULL};
 

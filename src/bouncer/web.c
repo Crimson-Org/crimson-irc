@@ -37,8 +37,8 @@
 #define AVATAR_LINE_START_QUERY "POST /avatar?"
 #define FILE_LINE_START "POST /upload "
 #define CONTINUE_ANSWER "HTTP/1.1 100 Continue\r\n\r\n"
-#define DOWNLOAD_ADDRESS "https://github.com/Crimson-Org/crimson-chat/releases/latest"
-#define APPLICATION_LINK "crimson-chat://bouncer"
+#define DOWNLOAD_ADDRESS "https://github.com/Crimson-Org/crimson-irc/releases/latest"
+#define APPLICATION_LINK "crimson-irc://bouncer"
 
 static const char STYLE[] =
 	":root{color-scheme:light dark;--accent:#c8102e;--bg:#f4eff0;--card:#fff;--fg:#1d1d20;--dim:#6b6b73;"
@@ -263,7 +263,7 @@ static void redirect(WebAnswer *answer, const char *location) {
 }
 
 
-/* The host and port the browser used, which are also what Crimson Chat connects to */
+/* The host and port the browser used, which are also what Crimson IRC connects to */
 static void split_host(const char *host, char **name, char **port) {
 	const char *text = host ? host : "localhost";
 	const char *bracket = strrchr(text, ']');
@@ -289,8 +289,8 @@ static void add_connection_details(WebAnswer *answer, WebRequest *request, const
 	g_autofree char *escaped_user = g_uri_escape_string(user_name, NULL, FALSE);
 	g_autofree char *escaped_label = g_uri_escape_string(request->bouncer->name, NULL, FALSE);
 	add_text(answer, "<div class=\"row\"><a class=\"button\" href=\"" APPLICATION_LINK
-		"?host=%s&amp;port=%s&amp;username=%s&amp;name=%s\">Open in Crimson Chat</a>"
-		"<a class=\"button quiet\" href=\"%s\">Download Crimson Chat</a></div>", escaped_name, port, escaped_user,
+		"?host=%s&amp;port=%s&amp;username=%s&amp;name=%s\">Open in Crimson IRC</a>"
+		"<a class=\"button quiet\" href=\"%s\">Download Crimson IRC</a></div>", escaped_name, port, escaped_user,
 		escaped_label, DOWNLOAD_ADDRESS);
 }
 
@@ -654,7 +654,7 @@ static void show_home(WebAnswer *answer, WebRequest *request, BouncerUser *user,
 			"<a href=\"/invites\"><b>%u</b>Invites</a><a href=\"/pictures\"><b>%u</b>Pictures</a></div>",
 			request->bouncer->users->len, invites->len, pictures->len);
 	}
-	add_text(answer, "<section><h2>Connect</h2><p>Add this bouncer in Crimson Chat with these details.</p>");
+	add_text(answer, "<section><h2>Connect</h2><p>Add this bouncer in Crimson IRC with these details.</p>");
 	add_connection_details(answer, request, user->name);
 	add_text(answer, "</section><section id=\"password\"><h2>Your Password</h2>"
 		"<form method=\"post\" action=\"/password\"><label for=\"current\">Current password</label>"
@@ -735,7 +735,7 @@ static void register_invited(WebAnswer *answer, WebRequest *request) {
 	}
 	use_invite(request->bouncer->database, token);
 	start_page(answer, "Welcome");
-	add_text(answer, "<h1>Welcome, %s!</h1><p>Add a bouncer in Crimson Chat with these details.</p>", user->name);
+	add_text(answer, "<h1>Welcome, %s!</h1><p>Add a bouncer in Crimson IRC with these details.</p>", user->name);
 	add_connection_details(answer, request, user->name);
 	end_page(answer);
 }

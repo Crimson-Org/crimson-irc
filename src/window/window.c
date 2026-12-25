@@ -41,7 +41,7 @@
 #define MINIMUM_WIDTH 452
 #define RAIL_SPINNER_SIZE 22
 #define MINIMUM_HEIGHT 668
-#define APPLICATION_ICON "io.github.CrimsonOrg.CrimsonChat"
+#define APPLICATION_ICON "io.github.CrimsonOrg.CrimsonIRC"
 
 static Window *main_window;
 

@@ -6,9 +6,9 @@ script_directory=$(cd "$(dirname "$0")" && pwd)
 cd "$script_directory/.."
 
 sh "$script_directory/build-bouncer.sh"
-export PROGRAM="crimson-chat"
-export BOUNCER="crimson-chat-bouncer"
-export APPLICATION_ID="io.github.CrimsonOrg.CrimsonChat"
+export PROGRAM="crimson-irc"
+export BOUNCER="crimson-irc-bouncer"
+export APPLICATION_ID="io.github.CrimsonOrg.CrimsonIRC"
 export VERSION="0.1.0"
 export PREFIX="${HOME}/.local"
 export STD="c11"

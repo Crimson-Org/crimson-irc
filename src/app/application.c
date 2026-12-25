@@ -149,7 +149,7 @@ static void activate(GApplication *application) {
 }
 
 
-/* crimson-chat:// links from a bouncer's welcome page open the guide with the bouncer filled in */
+/* crimson-irc:// links from a bouncer's welcome page open the guide with the bouncer filled in */
 static void open_links(GApplication *application, GFile **files, int count, const char *hint) {
 	activate(application);
 	for (int index = 0; index < count; index++) {
@@ -254,7 +254,7 @@ static const Shortcut SHORTCUTS[] = {
 };
 
 const ApplicationSetup APPLICATION_SETUP = {
-	.identity = {"io.github.CrimsonOrg.CrimsonChat", TEXT_APPLICATION_NAME, "crimson-chat", APPLICATION_VERSION},
+	.identity = {"io.github.CrimsonOrg.CrimsonIRC", TEXT_APPLICATION_NAME, "crimson-irc", APPLICATION_VERSION},
 	.start_up = start_up,
 	.activate = activate,
 	.open = open_links,

@@ -321,7 +321,7 @@ static void answer_ctcp(Upstream *upstream, const IrcMessage *message) {
 		*end = '\0';
 	g_autofree char *answer = NULL;
 	if (starts_ctcp_command(request, "VERSION"))
-		answer = g_strdup_printf("VERSION Crimson Chat %s", APPLICATION_VERSION);
+		answer = g_strdup_printf("VERSION Crimson IRC %s", APPLICATION_VERSION);
 	else if (starts_ctcp_command(request, "PING"))
 		answer = g_strdup(request);
 	else if (starts_ctcp_command(request, "TIME")) {

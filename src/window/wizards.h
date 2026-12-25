@@ -13,7 +13,7 @@ typedef struct {
 void show_server_guide(Window *window);
 /* Walks through adding the one bouncer, starting at the login when a hint already holds the address */
 void show_bouncer_guide(Window *window, const BouncerHint *hint);
-/* Opens the guide a crimson-chat:// link asks for, such as the one on a bouncer's welcome page */
+/* Opens the guide a crimson-irc:// link asks for, such as the one on a bouncer's welcome page */
 void open_application_link(Window *window, const char *link);
 /* Starts what is typed into a nickname row with a capital letter */
 void capitalize_nick_field(GtkWidget *row);

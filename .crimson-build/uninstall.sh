@@ -1,13 +1,13 @@
 #!/bin/sh
 # Generated from tasks.json by Crimson Build, edit that file instead
-# Remove Crimson Chat and its bouncer from the current user
+# Remove Crimson IRC and its bouncer from the current user
 set -eu
 script_directory=$(cd "$(dirname "$0")" && pwd)
 cd "$script_directory/.."
 
-export PROGRAM="crimson-chat"
-export BOUNCER="crimson-chat-bouncer"
-export APPLICATION_ID="io.github.CrimsonOrg.CrimsonChat"
+export PROGRAM="crimson-irc"
+export BOUNCER="crimson-irc-bouncer"
+export APPLICATION_ID="io.github.CrimsonOrg.CrimsonIRC"
 export VERSION="0.1.0"
 export PREFIX="${HOME}/.local"
 export STD="c11"

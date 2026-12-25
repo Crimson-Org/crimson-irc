@@ -1,4 +1,4 @@
-/* Start the Crimson Chat bouncer, which keeps IRC networks connected for its users */
+/* Start the Crimson IRC bouncer, which keeps IRC networks connected for its users */
 
 #include <glib-unix.h>
 #include <stdio.h>
@@ -68,7 +68,7 @@ static gboolean read_options(int *argument_count, char ***arguments, Options *op
 		G_OPTION_ENTRY_NULL,
 	};
 	g_autoptr(GOptionContext) context = g_option_context_new(NULL);
-	g_option_context_set_summary(context, "Keeps IRC networks connected for Crimson Chat and other modern clients.");
+	g_option_context_set_summary(context, "Keeps IRC networks connected for Crimson IRC and other modern clients.");
 	g_option_context_add_main_entries(context, ENTRIES, NULL);
 	g_autoptr(GError) error = NULL;
 	if (g_option_context_parse(context, argument_count, arguments, &error))
@@ -87,7 +87,7 @@ static gboolean report_missing_answers(void) {
 
 /* The first launch asks for the admin account that clients log in with */
 static gboolean create_admin(Database *database) {
-	g_print("Welcome to the Crimson Chat bouncer. Choose the admin account clients log in with.\n");
+	g_print("Welcome to the Crimson IRC bouncer. Choose the admin account clients log in with.\n");
 	g_autofree char *name = NULL;
 	while (!is_valid_user_name(name)) {
 		g_free(name);

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Generated from tasks.json by Crimson Build, edit that file instead
-# Build Crimson Chat and its bouncer into the project folder
+# Build Crimson IRC and its bouncer into the project folder
 set -eu
 script_directory=$(cd "$(dirname "$0")" && pwd)
 cd "$script_directory/.."
@@ -130,9 +130,9 @@ crimson_each() {
 }
 
 sh "$script_directory/build-bouncer.sh"
-export PROGRAM="crimson-chat"
-export BOUNCER="crimson-chat-bouncer"
-export APPLICATION_ID="io.github.CrimsonOrg.CrimsonChat"
+export PROGRAM="crimson-irc"
+export BOUNCER="crimson-irc-bouncer"
+export APPLICATION_ID="io.github.CrimsonOrg.CrimsonIRC"
 export VERSION="0.1.0"
 export PREFIX="${HOME}/.local"
 export STD="c11"
@@ -156,8 +156,8 @@ printf '==> %s\n' 'pkg ${PKGS}'
 crimson_pkg "${PKGS}"
 printf '==> %s\n' 'mkdir build/obj'
 crimson_mkdir "build/obj"
-printf '==> %s\n' 'glib-compile-resources --sourcedir assets --target build/resources.c --generate-source assets/crimson-chat.gresource.xml'
-glib-compile-resources --sourcedir assets --target build/resources.c --generate-source assets/crimson-chat.gresource.xml
+printf '==> %s\n' 'glib-compile-resources --sourcedir assets --target build/resources.c --generate-source assets/crimson-irc.gresource.xml'
+glib-compile-resources --sourcedir assets --target build/resources.c --generate-source assets/crimson-irc.gresource.xml
 printf '==> %s\n' 'glib-compile-resources --sourcedir subprojects/crimson-core/assets --target build/core-resources.c --generate-source subprojects/crimson-core/assets/crimson-core.gresource.xml'
 glib-compile-resources --sourcedir subprojects/crimson-core/assets --target build/core-resources.c --generate-source subprojects/crimson-core/assets/crimson-core.gresource.xml
 printf '==> %s\n' 'each src/*.c src/app/*.c src/conversation/*.c src/rooms/*.c src/session/*.c src/window/*.c subprojects/crimson-core/src/common/*/*.c'

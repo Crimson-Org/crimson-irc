@@ -9,9 +9,9 @@ crimson_remove() {
 	rm -rf "$1"
 }
 
-export PROGRAM="crimson-chat"
-export BOUNCER="crimson-chat-bouncer"
-export APPLICATION_ID="io.github.CrimsonOrg.CrimsonChat"
+export PROGRAM="crimson-irc"
+export BOUNCER="crimson-irc-bouncer"
+export APPLICATION_ID="io.github.CrimsonOrg.CrimsonIRC"
 export VERSION="0.1.0"
 export PREFIX="${HOME}/.local"
 export STD="c11"

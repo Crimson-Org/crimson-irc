@@ -1,8 +1,8 @@
 #pragma once
 
-#define TEXT_APPLICATION_NAME "Crimson Chat"
+#define TEXT_APPLICATION_NAME "Crimson IRC"
 #define TEXT_LINKS_OPTION "[LINK...]"
-#define TEXT_QUIT_MESSAGE "Crimson Chat"
+#define TEXT_QUIT_MESSAGE "Crimson IRC"
 #define TEXT_AWAY_DEFAULT "Away"
 
 /* Window and menus */
@@ -15,10 +15,10 @@
 #define TEXT_ADD_BOUNCER "Add a Bouncer"
 #define TEXT_ADD_SERVER_FIRST "Add a server or a bouncer first"
 #define TEXT_SETTINGS "Settings"
-#define TEXT_ABOUT "About Crimson Chat"
+#define TEXT_ABOUT "About Crimson IRC"
 #define TEXT_QUIT "Quit"
-#define TEXT_QUIT_APPLICATION "Quit Crimson Chat"
-#define TEXT_SHOW_WINDOW "Show Crimson Chat"
+#define TEXT_QUIT_APPLICATION "Quit Crimson IRC"
+#define TEXT_SHOW_WINDOW "Show Crimson IRC"
 #define TEXT_RECONNECT "Reconnect"
 #define TEXT_NO_CHATS_TITLE "No Chats Yet"
 #define TEXT_NO_MESSAGES "No messages here yet"
@@ -352,7 +352,7 @@
 #define TEXT_FOR_ONE_MINUTE "For 1 Minute"
 
 /* Welcome, guides and the room picker */
-#define TEXT_WELCOME_TITLE "Welcome to Crimson Chat"
+#define TEXT_WELCOME_TITLE "Welcome to Crimson IRC"
 #define TEXT_CONNECT_BOUNCER "Connect to a Bouncer"
 #define TEXT_ONE_BOUNCER "Disconnect from %s first"
 #define TEXT_ADMIN_PAGE "Admin Page"
@@ -530,7 +530,7 @@
 #define TEXT_REGISTER "Register"
 #define TEXT_REGISTERING "Registering..."
 #define TEXT_REGISTER_ON "Register on %s"
-#define TEXT_REGISTER_ABOUT "An account keeps your nickname yours on %s, and Crimson Chat logs you in with it from now on."
+#define TEXT_REGISTER_ABOUT "An account keeps your nickname yours on %s, and Crimson IRC logs you in with it from now on."
 #define TEXT_REGISTERED_AS "Registered as %s"
 #define TEXT_REGISTRATION_LOST "The connection to the server was lost. Try again once it is back."
 #define TEXT_NEED_ACCOUNT_NAME "Enter a name for the account"

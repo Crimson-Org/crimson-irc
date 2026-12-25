@@ -100,7 +100,7 @@ struct Upstream {
 	CtcpLimit ctcp_limit;
 };
 
-/* A Crimson Chat app logged in to the bouncer, which reaches all of the user's networks over this one connection */
+/* A Crimson IRC app logged in to the bouncer, which reaches all of the user's networks over this one connection */
 struct Downstream {
 	Bouncer *bouncer;
 	/* A number of its own, which labels the app sends up carry so their answers come back to it alone */

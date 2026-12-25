@@ -12,5 +12,5 @@ jobs:
   nightly:
     uses: Crimson-Org/crimson-core/.github/workflows/nightly.yml@main
     with:
-      title: Crimson Chat
+      title: Crimson IRC
       packages: gtk4-devel libadwaita-devel libsoup-devel sqlite3-devel libgnutls-devel

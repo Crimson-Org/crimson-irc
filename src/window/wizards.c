@@ -14,7 +14,7 @@
 #define UTF8_CHARACTER_BYTES 8
 #define CONTENT_WIDTH 400
 #define NETWORK_AVATAR_SIZE 40
-#define LINK_SCHEME "crimson-chat"
+#define LINK_SCHEME "crimson-irc"
 
 /* The answers a guide has collected so far */
 typedef struct {

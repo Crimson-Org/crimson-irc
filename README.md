@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./assets/icons/scalable/apps/io.github.CrimsonOrg.CrimsonChat.svg" alt="Crimson Chat logo" width="128" height="128">
+  <img src="./assets/icons/scalable/apps/io.github.CrimsonOrg.CrimsonIRC.svg" alt="Crimson IRC logo" width="128" height="128">
 </p>
 
-<h1 align="center">Crimson Chat</h1>
+<h1 align="center">Crimson IRC</h1>
 <p align="center">An <a href="https://ircv3.net">IRCv3</a> client for Linux, with its own bouncer.<br>
 Chat on IRC with replies, reactions, typing indicators and synced history.<br>
 Old protocol, new manners.</p>
@@ -20,11 +20,11 @@ Old protocol, new manners.</p>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Crimson-Org/crimson-chat/releases/latest"><b>Download Here!</b></a>
+  <a href="https://github.com/Crimson-Org/crimson-irc/releases/latest"><b>Download Here!</b></a>
 </p>
 
 <p align="center">
-  <img src="./demo1.png" alt="Crimson Chat with a room open">
+  <img src="./demo1.png" alt="Crimson IRC with a room open">
 </p>
 
 ## Why
@@ -52,7 +52,7 @@ Moderators manage room settings, bans and invites from the room's page.
 
 ### Your own bouncer
 
-`crimson-chat-bouncer` keeps you connected while you are away, saves the chat history and sends that history to all your devices.\
+`crimson-irc-bouncer` keeps you connected while you are away, saves the chat history and sends that history to all your devices.\
 Admins invite people with links from the bouncer's website.
 
 ## Building
@@ -61,8 +61,8 @@ You need a [C compiler](https://gcc.gnu.org/), [pkg-config](https://www.freedesk
 On [openSUSE](https://www.opensuse.org/) these come from `sudo zypper install gcc pkg-config gtk4-devel libadwaita-devel libsoup-devel gdk-pixbuf-devel sqlite3-devel libgnutls-devel`.
 
 Steps:
- 1. Clone using `git clone --recurse-submodules https://github.com/Crimson-Org/crimson-chat`
+ 1. Clone using `git clone --recurse-submodules https://github.com/Crimson-Org/crimson-irc`
  2. Run `sh .crimson-build/install.sh`
 
 `sh .crimson-build/build-bouncer.sh` builds only the bouncer, which needs GLib, gdk-pixbuf, SQLite and GnuTLS but no GTK.\
-`sh .crimson-build/uninstall.sh` uninstalls Crimson Chat.
+`sh .crimson-build/uninstall.sh` uninstalls Crimson IRC.

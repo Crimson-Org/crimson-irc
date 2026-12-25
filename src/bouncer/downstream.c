@@ -252,7 +252,7 @@ static void send_support_tokens(Downstream *downstream, Upstream *upstream) {
 
 
 static void send_welcome(Downstream *downstream) {
-	g_autofree char *welcome = g_strdup_printf("Welcome to the Crimson Chat bouncer, %s", downstream->nick);
+	g_autofree char *welcome = g_strdup_printf("Welcome to the Crimson IRC bouncer, %s", downstream->nick);
 	send_downstream_numeric(downstream, NULL, "001", welcome, NULL);
 	send_downstream_numeric(downstream, NULL, "004", BOUNCER_NAME, APPLICATION_VERSION, NULL);
 	send_support_tokens(downstream, NULL);
