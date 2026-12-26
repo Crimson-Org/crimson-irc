@@ -87,6 +87,14 @@
 				"sh subprojects/crimson-core/scripts/package.sh"
 			]
 		},
+		"appimage": {
+			"description": "Pack Crimson IRC and its bouncer into an AppImage in dist",
+			"depends": "build",
+			"steps": [
+				{"needs": ["quick-sharun"]},
+				"sh subprojects/crimson-core/scripts/appimage.sh"
+			]
+		},
 		"clean": {
 			"description": "Remove the build folder",
 			"steps": [

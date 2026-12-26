@@ -1,5 +1,6 @@
 #include <adwaita.h>
 
+#include "common/app/desktop-quiet.h"
 #include "lang/en.h"
 #include "app/application.h"
 #include "window/dialogs.h"
@@ -224,6 +225,7 @@ static void quit(GApplication *application) {
 static void start_up(GApplication *application) {
 	load_settings();
 	apply_app_look(&get_settings()->look);
+	watch_desktop_quiet();
 	static const ChatEvents EVENTS = {notify_message, refuse_certificate, show_message, offer_help, open_requested_room,
 		share_invite, forget_network, withdraw_notification, show_server_rooms, offer_invited_room,
 		show_requested_profile, follow_away};

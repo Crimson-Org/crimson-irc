@@ -14,3 +14,4 @@ jobs:
     with:
       title: Crimson IRC
       packages: gtk4-devel libadwaita-devel libsoup-devel sqlite3-devel libgnutls-devel
+      arch-packages: gtk4 libadwaita libsoup3 sqlite gnutls gst-plugins-base gst-plugins-good

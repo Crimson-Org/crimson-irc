@@ -2,6 +2,7 @@
 
 #include "app/settings.h"
 #include "app/sounds.h"
+#include "common/app/desktop-quiet.h"
 #include "common/app/identity.h"
 
 #define SOUNDS_FOLDER "sounds/"
@@ -11,7 +12,7 @@ static GtkMediaStream *streams[G_N_ELEMENTS(SOUND_FILES)];
 
 
 void play_sound(SoundKind kind) {
-	if (!get_settings()->plays_sounds)
+	if (!get_settings()->plays_sounds || is_desktop_quiet())
 		return;
 	if (!streams[kind]) {
 		g_autofree char *name = g_strconcat(SOUNDS_FOLDER, SOUND_FILES[kind], NULL);

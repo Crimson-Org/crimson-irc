@@ -6,5 +6,5 @@ typedef enum {
 	SOUND_MENTION,
 } SoundKind;
 
-/* Plays the sound from its start, unless the user switched sounds off */
+/* Plays the sound from its start, unless the user switched sounds off or the desktop is in Do Not Disturb */
 void play_sound(SoundKind kind);
