@@ -4,6 +4,7 @@
 #include "conversation/formatting.h"
 #include "session/modes.h"
 #include "app/notifications.h"
+#include "common/app/identity.h"
 #include "session/questions.h"
 #include "session/replies.h"
 #include "app/settings.h"

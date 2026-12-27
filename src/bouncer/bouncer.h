@@ -22,6 +22,9 @@
 /* What others see as the user's away message while none of their devices is connected */
 #define ABSENT_MESSAGE "Away right now"
 
+/* The version of Crimson IRC, which the build writes */
+extern const char APPLICATION_VERSION[];
+
 typedef struct Bouncer Bouncer;
 typedef struct BouncerUser BouncerUser;
 typedef struct Upstream Upstream;

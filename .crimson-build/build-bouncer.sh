@@ -132,7 +132,6 @@ crimson_each() {
 export PROGRAM="crimson-irc"
 export BOUNCER="crimson-irc-bouncer"
 export APPLICATION_ID="io.github.CrimsonOrg.CrimsonIRC"
-export VERSION="0.1.0"
 export PREFIX="${HOME}/.local"
 export STD="c11"
 export WARN="-Wall -Wextra -Wpedantic -Werror -Wno-unused-parameter"
@@ -141,7 +140,7 @@ export GTK_MINOR="16"
 export ADWAITA_MINOR="7"
 export PKGS="gtk4 >= 4.${GTK_MINOR} libadwaita-1 >= 1.${ADWAITA_MINOR} libsoup-3.0 >= 3.4"
 export BOUNCER_PKGS="gio-2.0 >= 2.74 gio-unix-2.0 sqlite3 gnutls >= 3.6.13 gdk-pixbuf-2.0"
-export DEFINES="-D_GNU_SOURCE -DAPPLICATION_VERSION=\"${VERSION}\""
+export DEFINES="-D_GNU_SOURCE"
 export VERSION_CHECKS="-DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_4_${GTK_MINOR} -DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_4_${GTK_MINOR} -DADW_VERSION_MIN_REQUIRED=ADW_VERSION_1_${ADWAITA_MINOR} -DADW_VERSION_MAX_ALLOWED=ADW_VERSION_1_${ADWAITA_MINOR}"
 export INCLUDES="-Isrc -Isubprojects/crimson-core/src"
 export HEADERS="src/*/*.h subprojects/crimson-core/src/*/*.h subprojects/crimson-core/src/*/*/*.h"
@@ -155,8 +154,10 @@ crimson_pkg "${BOUNCER_PKGS}"
 printf '==> %s\n' 'mkdir build/irc, build/bouncer'
 crimson_mkdir "build/irc"
 crimson_mkdir "build/bouncer"
-printf '==> %s\n' 'each src/irc/*.c'
-crimson_each "src/irc/*.c" "build/irc/{id}.o" 'cc -std=${STD} $WARN $OPT $DEFINES $(pkg-config --cflags "$BOUNCER_PKGS" | sed "s/-I/-isystem /g") -c {from} -o {to}' "src/irc/*.h" "src/irc/*.c"
+printf '==> %s\n' 'sh subprojects/crimson-core/scripts/version.sh'
+sh subprojects/crimson-core/scripts/version.sh
+printf '==> %s\n' 'each src/irc/*.c build/version.c'
+crimson_each "src/irc/*.c build/version.c" "build/irc/{id}.o" 'cc -std=${STD} $WARN $OPT $DEFINES $(pkg-config --cflags "$BOUNCER_PKGS" | sed "s/-I/-isystem /g") -c {from} -o {to}' "src/irc/*.h" "src/irc/*.c build/version.c"
 printf '==> %s\n' 'each src/bouncer/*.c'
 crimson_each "src/bouncer/*.c" "build/bouncer/{id}.o" 'cc -std=${STD} $WARN $OPT $DEFINES $(pkg-config --cflags "$BOUNCER_PKGS" | sed "s/-I/-isystem /g") -c {from} -o {to}' "src/irc/*.h src/bouncer/*.h" "src/bouncer/*.c"
 printf '==> %s\n' 'cc -o build/${BOUNCER} build/irc/*.o build/bouncer/*.o $(pkg-config --libs "$BOUNCER_PKGS")'

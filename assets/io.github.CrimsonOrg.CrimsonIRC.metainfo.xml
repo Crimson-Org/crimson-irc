@@ -8,12 +8,10 @@
 	<description>
 		<p>An IRC client with replies, reactions, typing notices, read markers and chat history, and a bouncer that keeps your networks connected while you are away.</p>
 	</description>
-	<developer id="io.github.CrimsonOrg">
+	<developer id="io.github.crimsonorg">
 		<name>Crimson</name>
 	</developer>
-	<releases>
-		<release version="0.1.0" date="2026-10-22"/>
-	</releases>
+	<url type="homepage">https://github.com/Crimson-Org/crimson-irc</url>
 	<launchable type="desktop-id">io.github.CrimsonOrg.CrimsonIRC.desktop</launchable>
 	<provides>
 		<binary>crimson-irc</binary>
