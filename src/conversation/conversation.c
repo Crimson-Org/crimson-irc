@@ -15,6 +15,7 @@
 #include "window/window.h"
 #include "conversation/pictures.h"
 #include "common/widgets/spacing.h"
+#include "common/widgets/still-page.h"
 #include "common/widgets/typing-faces.h"
 #include "common/text/numbers.h"
 
@@ -1458,10 +1459,7 @@ Conversation *create_conversation(Window *window) {
 	conversation->stack = gtk_stack_new();
 	gtk_stack_add_named(GTK_STACK(conversation->stack), create_empty_page(conversation), "empty");
 	gtk_stack_add_named(GTK_STACK(conversation->stack), create_room_page(conversation), "room");
-	conversation->still_page = gtk_picture_new();
-	gtk_picture_set_can_shrink(GTK_PICTURE(conversation->still_page), TRUE);
-	gtk_picture_set_content_fit(GTK_PICTURE(conversation->still_page), GTK_CONTENT_FIT_FILL);
-	gtk_stack_add_child(GTK_STACK(conversation->stack), conversation->still_page);
+	conversation->still_page = add_still_page(conversation->stack);
 	gtk_stack_set_transition_duration(GTK_STACK(conversation->stack), PAGE_SLIDE_MS);
 	watch_day_change(relabel_days, conversation);
 	return conversation;
@@ -1636,17 +1634,6 @@ static void show_room_view(Conversation *conversation, RoomView *view) {
 }
 
 
-/* Puts a still image of the shown page in its place, so the page can change underneath before sliding in */
-static void freeze_shown_page(Conversation *conversation) {
-	GtkStack *stack = GTK_STACK(conversation->stack);
-	g_autoptr(GdkPaintable) page = gtk_widget_paintable_new(gtk_stack_get_visible_child(stack));
-	g_autoptr(GdkPaintable) still = gdk_paintable_get_current_image(page);
-	gtk_picture_set_paintable(GTK_PICTURE(conversation->still_page), still);
-	gtk_stack_set_transition_type(stack, GTK_STACK_TRANSITION_TYPE_NONE);
-	gtk_stack_set_visible_child(stack, conversation->still_page);
-}
-
-
 void show_conversation_room(Conversation *conversation, CrimsonRoom *room, gboolean is_going_back) {
 	if (conversation->room == room)
 		return;
@@ -1657,7 +1644,7 @@ void show_conversation_room(Conversation *conversation, CrimsonRoom *room, gbool
 	gboolean leaves_page = conversation->is_narrow && conversation->room && !room
 		&& gtk_widget_get_mapped(conversation->stack);
 	if (slides_page || leaves_page)
-		freeze_shown_page(conversation);
+		hold_still(conversation->stack, conversation->still_page);
 	g_autoptr(CrimsonRoom) previous = conversation->room ? g_object_ref(conversation->room) : NULL;
 	if (conversation->room)
 		g_clear_signal_handler(&conversation->room_handler, conversation->room);
