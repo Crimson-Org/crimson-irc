@@ -20,6 +20,7 @@
 #include "window/wizards.h"
 #include "conversation/pictures.h"
 #include "common/widgets/spacing.h"
+#include "common/widgets/toasts.h"
 
 #define TOAST_SECONDS 4
 #define NARROW_CONDITION "max-width: 640sp"
@@ -77,6 +78,7 @@ void show_toast(Window *window, const char *text) {
 	/* Messages carry names and words from servers, which show as typed */
 	adw_toast_set_use_markup(toast, FALSE);
 	adw_toast_set_timeout(toast, TOAST_SECONDS);
+	replace_last_message(toast);
 	adw_toast_overlay_add_toast(window->toasts, toast);
 }
 
